@@ -4,9 +4,10 @@
 # defaults
 SIM ?= icarus
 FST ?= -fst # Use more efficient FST format
+# Cocotb uses TOPLEVEL_LANG=verilog for both Verilog and SystemVerilog (.sv).
 TOPLEVEL_LANG ?= verilog
 SRC_DIR = $(PWD)/../src
-PROJECT_SOURCES = project.v
+PROJECT_SOURCES = project.sv
 
 ifneq ($(GATES),yes)
 
@@ -35,11 +36,17 @@ VERILOG_SOURCES += $(PWD)/gate_level_netlist.v
 
 endif
 
+# Verilator requires explicit timing support when delays are present in the testbench:
+ifeq ($(shell echo $(SIM) | tr A-Z a-z),verilator)
+COMPILE_ARGS += --timing --trace-fst
+SIM_ARGS += --trace
+endif
+
 # Allow sharing configuration between design and testbench via `include`:
 COMPILE_ARGS 		+= -I$(SRC_DIR)
 
 # Include the testbench sources:
-VERILOG_SOURCES += $(PWD)/tb.v
+VERILOG_SOURCES += $(PWD)/tb.sv
 TOPLEVEL = tb
 
 # List test modules to run, separated by commas and without the .py suffix:
