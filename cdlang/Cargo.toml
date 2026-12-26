@@ -1,0 +1,13 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+
+[workspace.dependencies]
+cdlang-compiler = { path = "crates/cdlang-compiler" }
+cdlang-ir = { path = "crates/cdlang-ir" }
+cdlang-isa = { path = "crates/cdlang-isa" }
+cdlang-sim = { path = "crates/cdlang-sim" }

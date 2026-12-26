@@ -1,0 +1,20 @@
+CAPI=2:
+name: "akra9:tt:cdisa:0.1.0"
+description: CDISA Processor
+
+filesets:
+  rtl:
+    files:
+      - src/project.sv
+    file_type: systemVerilogSource
+
+targets:
+  default: &default
+    filesets: [rtl]
+    toplevel: tt_um_cdisa
+
+  lint:
+    <<: *default
+    flow: lint
+    flow_options:
+      tool: verilator
