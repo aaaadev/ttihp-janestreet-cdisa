@@ -2,6 +2,8 @@
 
 # CDISA Processor
 
+![CDISA](./diagram.png)
+
 - [Read the documentation for project](docs/info.md)
 
 ## What is Tiny Tapeout?
